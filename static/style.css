@@ -1,0 +1,104 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    font-family: Arial, sans-serif;
+    background: #f5f2e9;
+    color: #263b2d;
+    text-align: center;
+}
+
+h1 {
+    color: #1e5638;
+    font-size: 34px;
+}
+
+p {
+    color: #667568;
+    line-height: 1.6;
+}
+
+h3 {
+    color: #24583b;
+    font-size: 21px;
+    margin-top: 30px;
+}
+
+button {
+    background: #24583b;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    margin: 10px 5px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #387650;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 15px auto;
+    max-width: 100%;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+}
+
+#qrResult, #productResult, #receipt {
+    background: #e5eee3;
+    color: #24583b;
+    padding: 14px;
+    border-radius: 10px;
+    margin: 15px auto;
+    max-width: 500px;
+}
+
+#preview {
+    max-width: 220px;
+    border-radius: 12px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    button {
+        width: 90%;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    input[type="file"] {
+        width: 100%;
+    }
+
+    #qr-reader,
+    #reader {
+        width: 100% !important;
+    }
+
+    #preview {
+        max-width: 100%;
+        height: auto;
+    }
+}

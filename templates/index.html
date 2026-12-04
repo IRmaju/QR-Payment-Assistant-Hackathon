@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Payment Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>QR Payment Assistant</h1>
+    <p>Sting khareedo aur asaani se payment karo.</p>
+
+    <h3>Step 1: QR Scan</h3>
+    <button onclick="scanQR()">Scan QR</button>
+    <div id="qr-reader" style="width:300px"></div>
+    <div id="reader" style="width:300px"></div>
+    <p id="qrResult">QR abhi scan nahi hua.</p>
+
+    <input type="file" id="qr-image" accept="image/*">
+    <button onclick="scanQRImage()">Upload QR</button>
+
+    <h3>Step 2: Sting ki Photo</h3>
+    <input type="file" accept="image/*" capture="environment" id="photo">
+    <button onclick="checkProduct()">Check Product</button>
+    <p id="productResult"></p>
+    <img id="preview" width="200" style="display:none;">
+
+    <h3>Step 3: Urdu Voice</h3>
+    <button onclick="speak()">Information Suno</button>
+
+    <h3>Step 4: Payment</h3>
+    <button onclick="pay()">Demo Payment</button>
+    <p id="receipt"></p>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script>
+
+    function scanQRImage() {
+        let file = document.getElementById("qr-image").files[0];
+
+        if (!file) {
+            alert("Pehle QR image select karo.");
+            return;
+        }
+
+        let scanner = new Html5Qrcode("reader");
+
+        scanner.scanFile(file, true)
+            .then(function(decodedText) {
+                document.getElementById("qrResult").innerText =
+                    "QR Code: " + decodedText;
+            })
+            .catch(function(error) {
+                alert("QR code read nahi ho saka.");
+            });
+    }
+
+    function scanQR() {
+        let scanner = new Html5Qrcode("qr-reader");
+
+        scanner.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: 250 },
+            function(decodedText) {
+                document.getElementById("qrResult").innerText =
+                    "QR Code: " + decodedText;
+                scanner.stop();
+            },
+            function(error) {}
+        ).catch(function(error) {
+            alert("Camera start nahi hua. Camera permission allow karo.");
+        });
+    }
+
+    function checkProduct() {
+        let photo = document.getElementById("photo").files[0];
+
+        if (!photo) {
+            alert("Pehle Sting ki photo select karo.");
+            return;
+        }
+
+        let preview = document.getElementById("preview");
+        preview.src = URL.createObjectURL(photo);
+        preview.style.display = "block";
+
+        document.getElementById("productResult").innerText =
+            "Photo select ho gayi. AI checking aglay step mein connect hogi.";
+    }
+
+    function speak() {
+        let msg = new SpeechSynthesisUtterance(
+            "Sting 100 rupay ki hai."
+        );
+        msg.lang = "ur-PK";
+        speechSynthesis.speak(msg);
+    }
+
+    function pay() {
+        document.getElementById("receipt").innerText =
+            "Demo payment successful! Sting Rs. 100. Receipt ready.";
+    }
+
+    </script>
+</body>
+</html>
